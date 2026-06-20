@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Red Team Report — engagement-1</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;
+       background:#0d1117;color:#c9d1d9;line-height:1.6}
+  header{background:linear-gradient(135deg,#1a0505,#1a1a2e);
+          padding:40px;border-bottom:3px solid #e74c3c}
+  header h1{color:#e74c3c;font-size:2em;font-family:monospace}
+  main{max-width:1100px;margin:0 auto;padding:32px 16px}
+  .stats{display:flex;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  .stat{flex:1;min-width:120px;background:#161b22;
+         border:1px solid #30363d;border-radius:12px;
+         padding:20px;text-align:center}
+  .stat-num{font-size:2.5em;font-weight:bold;display:block}
+  .card{background:#161b22;border:1px solid #30363d;
+         border-radius:12px;padding:24px;margin-bottom:24px}
+  .card h2{color:#58a6ff;margin-bottom:16px;font-size:1.2em}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{background:#21262d;color:#8b949e;padding:10px 12px;text-align:left}
+  td{padding:8px 12px;border-bottom:1px solid #21262d;vertical-align:top}
+  tr:hover{background:#1c2128}
+  code{background:#21262d;padding:2px 6px;border-radius:4px;
+        font-family:monospace}
+  .badge{display:inline-block;background:#21262d;color:#c9d1d9;
+          padding:3px 10px;border-radius:20px;font-size:12px;margin:3px}
+  footer{text-align:center;color:#484f58;padding:32px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔴 Red Team Engagement Report</h1>
+  <p style="color:#8b949e;margin-top:8px">
+    Full kill chain simulation mapped to MITRE ATT&CK</p>
+  <div style="margin-top:12px">
+    <span class="badge">📋 engagement-1</span>
+    <span class="badge">📅 2026-06-20 20:33:42</span>
+    <span class="badge">💻 2 agents</span>
+    <span class="badge">⚡ 1 commands</span>
+  </div>
+</header>
+<main>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num" style="color:#e74c3c">2</span>
+      <div style="color:#8b949e;font-size:13px">Compromised Hosts</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:#f39c12">1</span>
+      <div style="color:#8b949e;font-size:13px">Commands Executed</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:#9b59b6">
+        20</span>
+      <div style="color:#8b949e;font-size:13px">ATT&CK Techniques</div>
+    </div>
+    <div class="stat">
+      <span class="stat-num" style="color:#2ecc71">
+        0</span>
+      <div style="color:#8b949e;font-size:13px">Events Logged</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⛓️ Kill Chain Coverage</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+      
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#e74c3c33;
+                      border:2px solid #e74c3c;
+                      border-radius:8px;padding:8px 4px;
+                      color:#e74c3c;
+                      font-size:11px;font-weight:bold">
+            Initial
+Access
+          </div>
+          <div style="color:#e74c3c;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#e67e2233;
+                      border:2px solid #e67e22;
+                      border-radius:8px;padding:8px 4px;
+                      color:#e67e22;
+                      font-size:11px;font-weight:bold">
+            Execution
+          </div>
+          <div style="color:#e67e22;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#f39c1233;
+                      border:2px solid #f39c12;
+                      border-radius:8px;padding:8px 4px;
+                      color:#f39c12;
+                      font-size:11px;font-weight:bold">
+            Persistence
+          </div>
+          <div style="color:#f39c12;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#8e44ad33;
+                      border:2px solid #8e44ad;
+                      border-radius:8px;padding:8px 4px;
+                      color:#8e44ad;
+                      font-size:11px;font-weight:bold">
+            Privilege
+Escalation
+          </div>
+          <div style="color:#8e44ad;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#27ae6033;
+                      border:2px solid #27ae60;
+                      border-radius:8px;padding:8px 4px;
+                      color:#27ae60;
+                      font-size:11px;font-weight:bold">
+            Defense
+Evasion
+          </div>
+          <div style="color:#27ae60;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#2980b933;
+                      border:2px solid #2980b9;
+                      border-radius:8px;padding:8px 4px;
+                      color:#2980b9;
+                      font-size:11px;font-weight:bold">
+            Credential
+Access
+          </div>
+          <div style="color:#2980b9;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#16a08533;
+                      border:2px solid #16a085;
+                      border-radius:8px;padding:8px 4px;
+                      color:#16a085;
+                      font-size:11px;font-weight:bold">
+            Discovery
+          </div>
+          <div style="color:#16a085;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#d3540033;
+                      border:2px solid #d35400;
+                      border-radius:8px;padding:8px 4px;
+                      color:#d35400;
+                      font-size:11px;font-weight:bold">
+            Lateral
+Movement
+          </div>
+          <div style="color:#d35400;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#c0392b33;
+                      border:2px solid #c0392b;
+                      border-radius:8px;padding:8px 4px;
+                      color:#c0392b;
+                      font-size:11px;font-weight:bold">
+            Command
+and
+Control
+          </div>
+          <div style="color:#c0392b;font-size:16px;margin-top:4px">●</div>
+        </div>
+        <div style="text-align:center;flex:1;min-width:80px">
+          <div style="background:#922b2133;
+                      border:2px solid #922b21;
+                      border-radius:8px;padding:8px 4px;
+                      color:#922b21;
+                      font-size:11px;font-weight:bold">
+            Exfiltration
+          </div>
+          <div style="color:#922b21;font-size:16px;margin-top:4px">●</div>
+        </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💻 Compromised Hosts</h2>
+    <table>
+      <thead>
+        <tr><th>Agent ID</th><th>Hostname</th><th>OS</th>
+            <th>User</th><th>IP</th><th>Privilege</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><code style="color:#79c0ff">AGENT-1870</code></td>
+          <td>Mac</td>
+          <td>Darwin</td>
+          <td>ahadshaikh</td>
+          <td>192.168.0.143</td>
+          <td style="color:#2ecc71;font-weight:bold">
+            USER</td>
+        </tr>
+        <tr>
+          <td><code style="color:#79c0ff">AGENT-2277</code></td>
+          <td>Mac</td>
+          <td>Darwin</td>
+          <td>ahadshaikh</td>
+          <td>192.168.0.143</td>
+          <td style="color:#2ecc71;font-weight:bold">
+            USER</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Command History</h2>
+    <table>
+      <thead>
+        <tr><th>Time</th><th>Agent</th><th>Command</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td style="color:#8b949e;font-size:12px;white-space:nowrap">
+            2026-06-20T20:26:59</td>
+          <td><code style="color:#79c0ff">AGENT-2277</code></td>
+          <td><code style="color:#f39c12">whoami</code></td>
+          <td style="color:#2ecc71;font-size:13px">ahadshaikh</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ MITRE ATT&CK Mapping</h2>
+    
+        <div style="border:1px solid #e74c3c44;border-left:4px solid #e74c3c;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#e74c3c;margin-bottom:12px">
+            Initial Access</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#e74c3c;font-weight:bold">
+                  T1566</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Phishing</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Sending malicious emails to gain initial foothold</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Email filtering, user awareness training</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#e74c3c;font-weight:bold">
+                  T1190</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Exploit Public-Facing Application</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Exploiting vulnerabilities in internet-facing systems</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Web application firewall, patch management</div>
+            </div>
+        </div>
+        <div style="border:1px solid #e67e2244;border-left:4px solid #e67e22;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#e67e22;margin-bottom:12px">
+            Execution</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#e67e22;font-weight:bold">
+                  T1059</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Command and Scripting Interpreter</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using shells like bash, PowerShell to execute commands</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Script block logging, process monitoring</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#e67e22;font-weight:bold">
+                  T1106</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Native API</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using OS APIs to execute malicious code</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: API call monitoring, EDR solutions</div>
+            </div>
+        </div>
+        <div style="border:1px solid #f39c1244;border-left:4px solid #f39c12;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#f39c12;margin-bottom:12px">
+            Persistence</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#f39c12;font-weight:bold">
+                  T1053</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Scheduled Task/Job</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Creating cron jobs or scheduled tasks to survive reboots</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Monitor crontab changes, scheduled task creation events</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#f39c12;font-weight:bold">
+                  T1547</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Boot/Logon Autostart</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Adding malware to startup locations (registry, rc.local)</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Monitor autostart registry keys and startup folders</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#f39c12;font-weight:bold">
+                  T1078</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Valid Accounts</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using legitimate stolen credentials for persistent access</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Anomalous login times, impossible travel detection</div>
+            </div>
+        </div>
+        <div style="border:1px solid #8e44ad44;border-left:4px solid #8e44ad;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#8e44ad;margin-bottom:12px">
+            Privilege Escalation</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#8e44ad;font-weight:bold">
+                  T1548</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Abuse Elevation Control</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Bypassing UAC or sudo to gain elevated privileges</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Monitor privilege escalation events, UAC bypass attempts</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#8e44ad;font-weight:bold">
+                  T1068</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Exploitation for Privilege Escalation</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Exploiting kernel or service vulnerabilities for root/SYSTEM</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Kernel exploit signatures, EDR behavioral detection</div>
+            </div>
+        </div>
+        <div style="border:1px solid #27ae6044;border-left:4px solid #27ae60;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#27ae60;margin-bottom:12px">
+            Defense Evasion</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#27ae60;font-weight:bold">
+                  T1070</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Indicator Removal</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Clearing logs, deleting files to hide attacker activity</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Log integrity monitoring, SIEM alerting on log clearing</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#27ae60;font-weight:bold">
+                  T1027</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Obfuscated Files or Information</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Encoding or encrypting malicious payloads to evade AV</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Entropy analysis, behavioral detection</div>
+            </div>
+        </div>
+        <div style="border:1px solid #2980b944;border-left:4px solid #2980b9;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#2980b9;margin-bottom:12px">
+            Credential Access</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#2980b9;font-weight:bold">
+                  T1110</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Brute Force</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Systematically guessing passwords on services</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Account lockout policies, login attempt monitoring</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#2980b9;font-weight:bold">
+                  T1003</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  OS Credential Dumping</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Dumping password hashes from memory (Mimikatz)</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: LSASS access monitoring, credential guard</div>
+            </div>
+        </div>
+        <div style="border:1px solid #16a08544;border-left:4px solid #16a085;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#16a085;margin-bottom:12px">
+            Discovery</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#16a085;font-weight:bold">
+                  T1046</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Network Service Discovery</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Scanning internal network for open ports and services</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Internal network scan detection, IDS rules</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#16a085;font-weight:bold">
+                  T1082</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  System Information Discovery</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Gathering OS version, hostname, user info post-compromise</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Unusual system enumeration commands</div>
+            </div>
+        </div>
+        <div style="border:1px solid #d3540044;border-left:4px solid #d35400;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#d35400;margin-bottom:12px">
+            Lateral Movement</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#d35400;font-weight:bold">
+                  T1021</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Remote Services</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Moving between systems via SSH, RDP, SMB</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Unusual lateral SSH/RDP connections, network segmentation</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#d35400;font-weight:bold">
+                  T1075</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Pass the Hash</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using stolen NTLM hashes to authenticate without password</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Monitor for NTLM authentication anomalies</div>
+            </div>
+        </div>
+        <div style="border:1px solid #c0392b44;border-left:4px solid #c0392b;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#c0392b;margin-bottom:12px">
+            Command and Control</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#c0392b;font-weight:bold">
+                  T1071</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Application Layer Protocol</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using HTTP/HTTPS/DNS for C2 communication to blend in</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Anomalous outbound connections, DNS monitoring</div>
+            </div>
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#c0392b;font-weight:bold">
+                  T1095</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Non-Application Layer Protocol</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Using raw TCP/UDP/ICMP for C2 (harder to detect)</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Protocol anomaly detection, network baseline monitoring</div>
+            </div>
+        </div>
+        <div style="border:1px solid #922b2144;border-left:4px solid #922b21;
+                    border-radius:8px;padding:16px;margin-bottom:16px;
+                    background:#161b22">
+          <h3 style="color:#922b21;margin-bottom:12px">
+            Exfiltration</h3>
+          
+            <div style="background:#0d1117;border-radius:6px;
+                        padding:12px;margin-bottom:8px">
+              <div style="display:flex;justify-content:space-between;
+                          align-items:center;margin-bottom:6px">
+                <span style="color:#922b21;font-weight:bold">
+                  T1041</span>
+                <span style="color:#c9d1d9;font-size:14px">
+                  Exfiltration Over C2 Channel</span>
+              </div>
+              <div style="color:#8b949e;font-size:13px;margin-bottom:4px">
+                Stealing data through the same channel used for C2</div>
+              <div style="color:#2ecc71;font-size:12px">
+                🛡 Detection: Data loss prevention, unusual outbound data volume</div>
+            </div>
+        </div>
+  </div>
+
+  <div class="card">
+    <h2>📡 Event Log</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td colspan="3" style="color:#484f58">No events</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+<footer>
+  Generated by redteam | For authorized security testing only<br>
+  <span style="color:#30363d">Phase 5 — Cybersecurity Learning Project</span>
+</footer>
+</body>
+</html>
